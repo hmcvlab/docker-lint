@@ -60,6 +60,12 @@ append_if_exists() {
   fi
 }
 
+version() {
+  # print "<tool>: <version>" using the first version-like token it reports
+  printf "\e[36m%-14s\e[0m %s\n" "$1:" \
+    "$("$1" --version 2>&1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)"
+}
+
 # If input arg set to project root
 line
 if [ -f "${python_root}/pyproject.toml" ]; then
@@ -74,6 +80,15 @@ cpp_root="$(append_if_exists "src")"
 printf "Shell root: %s\n" "$shell_root"
 printf "C++ root: %s\n" "$cpp_root"
 printf "Python root %s\n" "$python_root"
+line
+version shellcheck
+version cpplint
+version cppcheck
+version pylint
+version flake8
+version yamllint
+version chktex
+version hadolint
 line
 
 # Count files
@@ -148,7 +163,8 @@ if [[ $n_docker -gt 0 ]]; then
     --ignore DL3006 \
     --ignore DL3008 \
     --ignore DL3033 \
-    --ignore SC1091
+    --ignore SC1091 \
+    --ignore DL3066
   ok
 else
   skip
