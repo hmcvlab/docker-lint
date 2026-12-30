@@ -1,4 +1,4 @@
-FROM ubuntu:25.04
+FROM ubuntu:26.04
 
 SHELL ["/bin/bash", "-c", "-o", "pipefail"]
 
@@ -31,7 +31,7 @@ RUN apt-get update -y && \
 # Install hadolint
 RUN ARCH="$(uname -m | sed 's/aarch64/arm64/g')" && \
   wget -qO "${BIN_HADOLINT}" \
-  "https://github.com/hadolint/hadolint/releases/download/v2.14.0/hadolint-Linux-${ARCH/aarch64/arm64/}" \
+  "https://github.com/hadolint/hadolint/releases/download/v2.19.0/hadolint-Linux-${ARCH/aarch64/arm64/}" \
   && chmod +x "${BIN_HADOLINT}"
 
 # Install lint script
