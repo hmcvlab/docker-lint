@@ -22,7 +22,7 @@ test:
 		${URL}/${NAME}:${TAG} \
 		pytest
 
-deploy:
+deploy: test
 	docker buildx create --use --name tmp-builder && \
 	docker buildx build \
 		-t ${URL}/${NAME}:${TAG} \
